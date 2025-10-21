@@ -1,0 +1,174 @@
+/*
+ * styles.css
+ * CSS mejorado para una estética moderna y limpia en el formulario de autenticación.
+ * Modificado para ser Responsive (Mobile-First) con Offcanvas.
+ */
+
+/* --- Variables de Color Personalizadas (Verde) --- */
+:root {
+    --rs-primary-green: #198754; /* Success de Bootstrap, para botones */
+    --rs-dark-green: #0c4d32;   /* Sidebar */
+    --rs-light-bg: #f5f5f5;
+    --rs-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    overflow-x: hidden; /* Previene el desbordamiento horizontal */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna */
+    background-color: var(--rs-light-bg) !important;
+}
+
+/* --- Estilos de Autenticación Mejorados --- */
+#authContainer {
+    /* Usamos min-height para evitar que el teclado del móvil rompa el layout */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    /* Sombra más elegante y esquinas más suaves */
+    border-radius: 1.5rem !important; 
+    box-shadow: var(--rs-shadow) !important;
+    border: none !important;
+    overflow: hidden;
+}
+
+.card-title {
+    font-size: 2rem;
+    color: var(--rs-dark-green);
+}
+
+.nav-pills .nav-link {
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: 600;
+}
+.nav-pills .nav-link.active {
+    background-color: var(--rs-primary-green) !important;
+    color: white !important;
+}
+
+/* Inputs Flotantes Estéticos */
+.form-floating .form-control {
+    border-radius: 0.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    height: 3.5rem; /* Más alto */
+}
+
+.form-floating .form-control:focus {
+    border-color: var(--rs-primary-green);
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25); /* Sombra de enfoque verde claro */
+}
+
+/* Botón de Ingresar */
+.btn-success {
+    background-color: var(--rs-primary-green) !important;
+    border-color: var(--rs-primary-green) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+}
+
+/* --- Estructura principal del Dashboard --- */
+#dashboard {
+    min-height: 100vh;
+}
+
+/*
+ * Estilos del Sidebar (Offcanvas en móvil, Fijo en desktop)
+ * El componente .offcanvas-lg de Bootstrap maneja la visibilidad.
+ * Nosotros solo definimos los estilos para cuando es visible.
+*/
+.sidebar {
+    background-color: var(--rs-dark-green) !important; 
+}
+
+.sidebar .nav-link {
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--rs-primary-green);
+}
+
+/* Contenido principal
+ * Por defecto (móvil) ocupa el 100% del ancho.
+*/
+.main-content {
+    width: 100%;
+    transition: margin-left 0.3s;
+}
+
+
+/* Estilos para las tarjetas de métricas */
+.card .border-start { border-width: 0.25rem !important; }
+.text-xs { font-size: 0.7rem; }
+.text-success { color: var(--rs-primary-green) !important; }
+
+/* Estilos para el Catálogo de Productos */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+.product-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+.product-card .price-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.1rem;
+}
+
+/* Estilos para el QR Code */
+#qrcode img {
+    margin: auto;
+}
+
+/* --- Media Queries para Responsividad --- */
+
+/* Estilos para Móvil (pequeño) */
+@media (max-width: 767.98px) {
+    /* En móviles, la tarjeta de login no debe tener bordes ni sombra */
+    #authContainer .card {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    #authContainer .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Estilos para Desktop (grande) - 992px es el breakpoint 'lg' */
+@media (min-width: 992px) {
+    /*
+     * Cuando la pantalla es 'lg' o mayor, .offcanvas-lg se muestra como
+     * un 'div' normal. Aquí le damos su ancho fijo y
+     * empujamos el contenido principal.
+    */
+    .sidebar {
+        width: 280px;
+        min-height: 100vh;
+        transition: margin-left 0.3s;
+    }
+
+    .main-content {
+        /* Ancho del contenido = 100% - ancho del sidebar */
+        width: calc(100% - 280px);
+    }
+}

@@ -1,0 +1,9 @@
+[
+    {
+        "name": "Nombre del Cliente",
+        "email": "cliente@correo.com",
+        "phone": "999888777",
+        "address": "Av. Alguna 123",
+        "id": 1678886543210
+    }
+]
